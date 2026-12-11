@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dream Room Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Fredoka:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="app">
+    <div class="topbar">
+      <div class="brand">✨ ENGLISH <span>MINI</span> GAMES</div>
+      <div class="pill" id="scorePill">⭐ 0 stars</div>
+    </div>
+    <section class="screen active panel hero" id="welcome">
+      <div class="eyebrow">A little English adventure</div>
+      <div class="house-art">
+        <img src="house2.png.webp" alt="Милый уютный дом" width="250" height="250">
+      </div>
+      <h1>Dream House<br>Designer</h1>
+      <p>A tiny house needs a big imagination! Learn English, complete fun challenges and make a cosy home for a new
+        friend.</p>
+      <button class="primary" onclick="show('levels')">Let’s play! →</button>
+    </section>
+    <section class="screen panel" id="levels">
+      <div class="eyebrow" style="text-align:center">Choose your adventure</div>
+      <h2 class="section-title">How confident are you?</h2>
+      <p class="sub">Pick a level. You can play again and try the other one!</p>
+      <div class="choice-grid">
+        <button class="level" onclick="startGame('A1')"><strong>🎀 A1 Starter</strong><small>Rooms, furniture, colours
+            and simple instructions.</small></button>
+        <button class="level a2" onclick="startGame('A2')"><strong>👑 A2 Explorer</strong><small>Prepositions,
+            descriptions and longer challenges.</small></button>
+      </div>
+      <div class="action-row"><button class="secondary" onclick="show('welcome')">← Back</button></div>
+    </section>
+    <section class="screen panel" id="game">
+      <div class="game-head">
+        <div class="pill" id="levelPill">🎀 A1</div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span id="stepLabel">Challenge 1 of 6</span><span id="percent">0%</span></div>
+          <div class="progress">
+            <div class="bar" id="bar"></div>
+          </div>
+        </div>
+        <div class="pill" id="stars">⭐ 0</div>
+      </div>
+      <div class="task-layout">
+        <div class="task-card">
+          <div class="task-number" id="taskType">CHALLENGE 1</div>
+          <h2 id="taskTitle">Welcome home!</h2>
+          <p class="instruction" id="instruction"></p>
+          <p class="hint" id="hint"></p>
+          <div class="action-row" style="justify-content:flex-start"><button class="secondary"
+              onclick="speakInstruction()">🔊 Listen</button><button class="soft" onclick="resetTask()">↻ Try
+              again</button></div>
+        </div>
+        <div class="play-area" id="playArea"></div>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="action-row"><button class="secondary" onclick="show('levels')">Exit</button><button class="primary"
+          id="checkBtn" onclick="checkTask()">Check answer ✓</button><button class="primary" id="nextBtn"
+          style="display:none" onclick="nextTask()">Next challenge →</button></div>
+    </section>
+
+    <section class="screen panel" id="studio">
+      <div class="eyebrow" style="text-align:center">Your creative studio</div>
+      <h2 class="section-title">Design your dream room! 🎨</h2>
+      <p class="sub">Drag furniture anywhere. Change the wallpaper, floor and furniture colours. Save your design on
+        this device.</p>
+      <div class="task-layout">
+        <div class="task-card">
+          <div class="task-number">ROOM DESIGNER</div>
+          <h2>Make it yours</h2>
+          <p class="instruction">Tap an item to select it, then drag it around the room. On a tablet or phone, use your
+            finger.</p>
+          <div class="tool-card"><strong>Wallpaper</strong>
+            <div class="swatches" id="wallSwatches"></div>
+          </div>
+          <div class="tool-card"><strong>Floor</strong>
+            <div class="swatches" id="floorSwatches"></div>
+          </div>
+          <div class="tool-card"><strong>Item colour</strong>
+            <div class="swatches" id="colourSwatches"></div>
+            <div class="tiny">Choose an item in the room, then recolour it.</div>
+          </div>
+          <div class="tool-card"><strong>Object size</strong>
+            <div class="size-control"><input id="sizeSlider" type="range" min="50" max="150" step="5" value="100"
+                oninput="resizeSelected(this.value)"><span class="size-value" id="sizeValue">100%</span></div>
+            <div class="tiny">Resize without stretching the illustration.</div>
+          </div>
+
+          <div class="tool-card"><strong>Add furniture & decor</strong>
+            <div class="furniture-tools">
+              <button onclick="addStudioFurniture('table')"><span>▤</span>＋ Table</button><button
+                onclick="addStudioFurniture('chair')"><span>🪑</span>＋ Chair</button><button
+                onclick="addStudioFurniture('bed')"><span>🛏️</span>＋ Bed</button><button
+                onclick="addStudioFurniture('lamp')"><span>💡</span>＋ Lamp</button><button
+                onclick="addStudioFurniture('sofa')"><span>🛋️</span>＋ Sofa</button><button
+                onclick="addStudioFurniture('plant')"><span>🌼</span>＋ Plant</button><button
+                onclick="addStudioFurniture('radio')"><span>📻</span>＋ Radio</button><button
+                onclick="addStudioFurniture('painting')"><span>🖼️</span>＋ Painting</button><button
+                onclick="addStudioFurniture('chandelier')"><span>💡</span>＋ Ceiling chandelier</button><button
+                onclick="addStudioFurniture('armchair')"><span>🪑</span>＋ Armchair</button><button
+                onclick="addStudioFurniture('bookcase')"><span>📚</span>＋ Bookcase</button><button
+                onclick="addStudioFurniture('laptop')"><span>💻</span>＋ Laptop</button><button
+                onclick="addStudioFurniture('succulent')"><span>🌵</span>+ Succulent</button><button
+                onclick="addStudioFurniture('flower')"><span>🌺</span>+ Flower</button><button
+                onclick="addStudioFurniture('cat')"><span>🐱</span>+ Cat</button><button
+                onclick="addStudioFurniture('rug')"><span>🕳</span>+ Rug</button>
+            </div>
+          </div>
+          <div class="editor-actions" style="margin-top:12px"><button class="soft"
+              onclick="removeSelectedFurniture()">Remove selected</button><button class="soft"
+              onclick="clearStudio()">Clear room</button></div>
+        </div>
+        <div class="play-area">
+          <div class="room" id="studioRoom" style="--wall:#a9cedf;--floor:#c58a55">
+            <div class="room-ceiling"></div>
+            <div class="room-left"></div>
+            <div class="room-right"></div>
+            <div class="room-back"></div>
+            <div class="room-floor"></div>
+            <div class="room-window w1"><span></span><span></span></div>
+            <div class="room-window w2"><span></span><span></span></div>
+            <div class="room-window w3"><span></span><span></span></div>
+          </div>
+          <div class="tiny">Move items freely around the room.</div>
+          <div class="editor-actions"><button class="primary" onclick="saveDesign()">💾 Save my design</button><button
+              class="secondary" onclick="loadDesign()">↻ Load saved design</button><button class="secondary"
+              onclick="downloadDesign()">⬇ Download picture</button></div>
+          <div class="feedback" id="studioFeedback" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="action-row"><button class="secondary" onclick="show('finish')">← Back to results</button></div>
+    </section>
+
+    <section class="screen panel result" id="finish">
+      <div class="big-star">💐</div>
+      <div class="eyebrow">Mission accomplished</div>
+      <h2>Your dream room is ready!</h2>
+      <p id="finalText"></p>
+      <div class="reward" id="finalReward">⭐ 6 stars</div>
+      <p><strong>Speaking time!</strong><br>Tell someone about your home. Use the ideas below:</p>
+      <div class="speech" style="max-width:560px;margin:12px auto;text-align:left">“This is my dream home. It is ...
+        ... . The ... is next to the ... . My favourite room is ... because ... .”</div>
+
+      <div class="action-row"><button class="primary" onclick="openStudio()">🎨 Design my room</button><button
+          class="secondary" onclick="show('levels')">Play again ↻</button><button class="secondary"
+          onclick="show('welcome')">Home</button></div>
+    </section>
+    <div class="footer-note">Made for curious minds • Learn, play and create 🌸</div>
+  </main>
+  <script src="script.js">
+  </script>
+</body>
+
+</html>
